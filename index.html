@@ -64,6 +64,9 @@ em{font-style:italic;color:var(--p600)}
 .btn.solid:hover{background:var(--p700);transform:translateY(-2px)}
 .btn.ghost{background:#fff;color:var(--p900);border:1px solid var(--line)}
 .btn.ghost:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(136,14,79,.5)}
+.btn.li{background:#0A66C2;color:#fff;box-shadow:0 10px 26px -10px rgba(10,102,194,.7)}
+.btn.li:hover{background:#004182;transform:translateY(-2px)}
+.li-ico{width:20px;height:20px;flex:none}
 .portrait{position:relative;justify-self:center;width:min(100%,380px)}
 .portrait::before{content:"";position:absolute;inset:0;transform:translate(16px,16px);border:2px solid var(--p300);border-radius:200px 200px 26px 26px}
 .portrait .frame{position:relative}
@@ -162,6 +165,10 @@ a.cover{display:block}
 .contact a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:16px 20px;border-radius:16px;font-weight:700;transition:background .2s,transform .2s}
 .contact a:hover{background:#fff;color:var(--p900);transform:translateX(4px)}
 .contact small{font-weight:400;opacity:.8;display:block;font-size:13px}
+.contact a.li-card{background:#0A66C2;border-color:#0A66C2;color:#fff;padding:20px 22px;font-size:19px;gap:14px;justify-content:flex-start;box-shadow:0 14px 34px -12px rgba(10,102,194,.85)}
+.contact a.li-card>span:last-child{margin-left:auto}
+.contact a.li-card .li-ico{width:30px;height:30px}
+.contact a.li-card:hover{background:#fff;color:#0A66C2}
 @media(max-width:860px){.about{grid-template-columns:1fr;padding:32px 24px}}
 footer{padding:34px 0 46px;text-align:center;font-size:13.5px;color:var(--muted)}
 
@@ -205,6 +212,7 @@ dialog button{position:fixed;top:16px;right:18px;border:0;background:#fff;color:
       <div class="btns">
         <a class="btn solid" href="#creative">Marketing</a>
         <a class="btn ghost" href="#data">Data Analytics</a>
+        <a class="btn li" href="https://www.linkedin.com/in/maria-montoya-chang/" target="_blank" rel="noopener"><svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V19z"/></svg>Connect on LinkedIn</a>
       </div>
     </div>
     <div class="portrait">
@@ -425,9 +433,9 @@ dialog button{position:fixed;top:16px;right:18px;border:0;background:#fff;color:
         <p>Connect with me on LinkedIn, see the code behind my data projects on GitHub, or download my résumé.</p>
       </div>
       <div class="contact">
-        <a href="https://www.linkedin.com/in/maria-montoya-chang/" target="_blank" rel="noopener"><span>LinkedIn<small>in/maria-montoya-chang</small></span><span>↗</span></a>
+        <a class="li-card" href="https://www.linkedin.com/in/maria-montoya-chang/" target="_blank" rel="noopener"><svg class="li-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V19z"/></svg><span>Connect on LinkedIn<small>in/maria-montoya-chang</small></span><span>↗</span></a>
         <a href="https://github.com/msmontoyaa" target="_blank" rel="noopener"><span>GitHub<small>msmontoyaa</small></span><span>↗</span></a>
-        <a href="Maria-Montoya-Chang-Resume.pdf" target="_blank" rel="noopener"><span>Résumé<small>PDF</small></span><span>↗</span></a>
+        <a href="Maria-Montoya-Chang-Resume.pdf?v=2026-12-04b" target="_blank" rel="noopener"><span>Résumé<small>PDF</small></span><span>↗</span></a>
       </div>
     </div>
   </div>
