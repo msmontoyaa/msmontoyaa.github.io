@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Team Progress Dashboard · Concept</title>
+<meta name="description" content="Concept dashboard by Maria Montoya-Chang showing how biweekly research-team progress reports could become early check-ins. Fictional teams and sample data.">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#151515; --text:#222; --muted:#666; --line:#e4e1d8;
+  --gold:#FFC904; --gold2:#fff4c2;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --bar:#4a5363; --target:#151515;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.top{background:var(--ink);color:#fff;border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font-size:24px;margin:0;letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:#cfcfcf;font-size:14px;max-width:52em}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.by{color:#fff;font-size:13px;text-align:right}
+.by a{color:var(--gold)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;padding:16px 0 12px}
+.controls label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--ink);gap:4px;text-transform:uppercase;letter-spacing:.05em}
+select,button{font:inherit;font-size:14px;border:1px solid #cfcabb;background:#fff;color:var(--ink);border-radius:10px;padding:8px 11px;cursor:pointer}
+select:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.ghost{background:transparent;border-color:transparent;font-weight:700;text-decoration:underline;padding:8px 4px}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+button.primary:hover{background:#333}
+button.gold{background:var(--gold);border-color:#d9aa00;font-weight:700}
+.seg{display:inline-flex;border:1px solid #cfcabb;border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;border-radius:0;padding:8px 12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
+.kpi .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:30px;font-weight:700;color:var(--ink);line-height:1.15;margin-top:3px}
+.kpi .note{font-size:13px;color:var(--muted)}
+.kpi.alert{border-color:#e9b8b8;background:#fff8f8}
+.delta{font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.card h2{font-size:16px;margin:0 0 2px;color:var(--ink)}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.span2{grid-column:span 2}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:2px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.legend i.sq{width:12px;height:12px;border-radius:3px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+#teams tbody tr{cursor:pointer}
+#teams tbody tr:hover{background:#faf8f1}
+#teams tbody tr.sel{background:var(--gold2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.pill .ic{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px}
+.ic.good{background:var(--good)} .ic.warn{background:var(--warn);color:var(--ink)} .ic.crit{background:var(--crit)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+#detail{display:none}
+#detail.on{display:block}
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.dim{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.dim b{display:block;font-size:22px}
+.dim span{font-size:12.5px;color:var(--muted)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.how{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.how .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700}
+.how .step span{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.how .arr{font-size:20px;color:var(--muted)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:9px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);opacity:0;transition:opacity .12s;z-index:50;max-width:260px}
+.tip b{color:var(--gold)}
+.tip .sw{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px 20px}
+.dlg h3{margin:0 0 4px}
+textarea{width:100%;min-height:230px;font:inherit;font-size:14px;border:1px solid #cfcabb;border-radius:10px;padding:10px;margin:10px 0}
+.foot{font-size:12.5px;color:var(--muted);margin:18px 0 0}
+.sr{position:absolute;left:-9999px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.span2{grid-column:auto}.dims{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){h1{font-size:20px}.kpi .val{font-size:25px}.by{text-align:left}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div>
+    <span class="badge">● Concept mockup · sample data</span>
+    <h1 style="margin-top:10px">Research Team Progress Dashboard</h1>
+    <p>How biweekly progress reports from team-based undergraduate research could become early check-ins, semester stats and certificate tracking. All teams, people and numbers here are made up.</p>
+  </div>
+  <div class="by">Concept by <b>Maria Montoya-Chang</b><br><a href="../">Back to portfolio</a></div>
+</div></div>
+
+<div class="wrap">
+  <div class="controls">
+    <label>As of report
+      <select id="fPeriod"></select>
+    </label>
+    <label>College
+      <select id="fCollege"><option value="">All colleges</option></select>
+    </label>
+    <label>Show teams
+      <span class="seg" role="group" aria-label="Show teams">
+        <button type="button" data-show="all" aria-pressed="true">All</button>
+        <button type="button" data-show="flag" aria-pressed="false">Need a check-in</button>
+      </span>
+    </label>
+    <button class="ghost" id="reset" type="button">Reset</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="cardhead">
+        <div><h2>How scholars rate their own progress</h2><p class="hint">Average Likert score (1 to 5) across submitted reports. Hover to compare.</p></div>
+        <button class="ghost" id="tblToggle" type="button" aria-expanded="false">Show as table</button>
+      </div>
+      <div class="legend" id="lineLegend"></div>
+      <div id="line"></div>
+      <div class="tablewrap" id="lineTable" hidden></div>
+    </div>
+
+    <div class="card">
+      <h2>Report submission by team</h2>
+      <p class="hint">Share of team members who turned in the selected report. Line = 80% goal.</p>
+      <div id="subs"></div>
+    </div>
+
+    <div class="card span2">
+      <div class="cardhead">
+        <div><h2>Teams to check in with</h2><p class="hint">Sorted by need. Click a team to see its detail and draft a reminder.</p></div>
+        <div class="legend" style="margin:0">
+          <span><span class="ic good" style="display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px">✓</span>On track</span>
+          <span><span class="ic warn" style="display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px">!</span>Watch</span>
+          <span><span class="ic crit" style="display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#fff;font-size:10px">✕</span>Check in</span>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="teams"><thead><tr>
+        <th>Team</th><th>College</th><th class="num">Members</th><th class="num">Submitted</th><th class="num">Momentum</th><th>Trend</th><th>Status</th><th>Why</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card span2" id="detail" aria-live="polite"></div>
+
+    <div class="card">
+      <h2>Certificate tracker</h2>
+      <p class="hint">Certification needs every report, so missed reports are tracked per scholar.</p>
+      <div id="cert"></div>
+    </div>
+
+    <div class="card">
+      <h2>Team Leader mentorship meetings</h2>
+      <p class="hint">Monthly attendance, out of all Team Leaders in view.</p>
+      <div id="meet"></div>
+    </div>
+
+    <div class="card span2">
+      <h2>How this would work for real</h2>
+      <p class="hint">Built with tools the office already uses, refreshed each report cycle.</p>
+      <div class="how">
+        <div class="step">Microsoft Forms<span>Biweekly report</span></div><div class="arr">→</div>
+        <div class="step">Excel on SharePoint<span>One master sheet</span></div><div class="arr">→</div>
+        <div class="step">Power BI<span>This dashboard</span></div><div class="arr">→</div>
+        <div class="step">Outlook<span>Reminders and check-ins</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">Concept mockup made by Maria Montoya-Chang as a portfolio piece. Teams, scholars, colleges and scores are randomly generated sample data and do not describe any real program or person. Built in plain HTML, CSS and JavaScript; the production version would be built in Power BI.</p>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<dialog id="dlg"><div class="dlg">
+  <h3 id="dlgTitle">Draft check-in email</h3>
+  <p class="hint" style="margin:0">A template to paste into Outlook. Edit before sending.</p>
+  <textarea id="dlgText"></textarea>
+  <div class="btnrow"><button class="primary" id="copy" type="button">Copy text</button><button id="close" type="button">Close</button></div>
+</div></dialog>
+
+<script>
+// ---------- sample data (seeded, so it looks the same every visit) ----------
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R = rng(2027);
+const gauss = () => { let u=0,v=0; while(!u)u=R(); while(!v)v=R(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+const PERIODS = ['Jan 29','Feb 12','Feb 26','Mar 12','Mar 26','Apr 9','Apr 23'];
+const MONTH_OF = [0,1,1,2,2,3,3], MONTHS = ['Jan','Feb','Mar','Apr'];
+const DIMS = [
+  {k:'momentum', name:'Momentum', c:'var(--s1)'},
+  {k:'confidence', name:'Confidence', c:'var(--s2)'},
+  {k:'contrib', name:'Contributions', c:'var(--s3)'},
+  {k:'learning', name:'Learning', c:'var(--s4)'}
+];
+// name, college, members, base level, trend per report, submit prob, submit trend, drop starts at
+const TEAM_DEF = [
+  ['Coastal Water Sensors','Engineering',6,4.0,.03,.95,0],
+  ['Microplastics in Lakes','Sciences',5,3.9,.02,.93,0],
+  ['Aging & Mobility Study','Health',7,4.2,-.16,.94,-.07,3],
+  ['Community Nutrition Survey','Health',4,3.8,.05,.97,0],
+  ['Animated Short Film','Arts & Humanities',8,4.1,0,.9,-.01],
+  ['Solar Bench Prototype','Engineering',5,3.7,.06,.95,0],
+  ['Small Business Survey','Business',3,3.9,-.1,.85,-.06,1],
+  ['Soil Microbes Lab','Sciences',6,3.8,.02,.88,0],
+  ['AI Study Helper','Engineering',7,4.0,.01,.93,0],
+  ['Oral Histories Project','Arts & Humanities',4,4.0,.03,.96,0],
+  ['Sleep & Stress in Students','Health',6,3.7,-.05,.86,-.03,2],
+  ['Financial Literacy Workshops','Business',5,3.8,.04,.94,0]
+];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const TEAMS = TEAM_DEF.map((d,i)=>{
+  const [name,college,n,base,trend,p0,pt,start=0]=d;
+  const members=[...Array(n)].map((_,m)=>{
+    const off=gauss()*.35;
+    return PERIODS.map((_,t)=>{
+      const tt=Math.max(0,t-start);
+      const sub = R() < clamp(p0+pt*tt,.2,1);
+      const lvl = base+off+trend*tt;
+      const r = {
+        momentum: lvl + trend*tt*.6 + gauss()*.45,
+        confidence: lvl - .45 + .09*t + gauss()*.45,
+        contrib: lvl + gauss()*.45,
+        learning: lvl + .3 + gauss()*.4
+      };
+      for(const k in r) r[k]=clamp(Math.round(r[k]),1,5);
+      return {sub, ...r};
+    });
+  });
+  const meet = MONTHS.map(()=> R() < (trend<-.08 ? .6 : .9));
+  return {id:i,name,college,n,members,meet};
+});
+
+// ---------- state ----------
+const S = {p:PERIODS.length-1, college:'', show:'all', sel:null};
+const $ = s=>document.querySelector(s);
+const fP=$('#fPeriod'), fC=$('#fCollege');
+PERIODS.forEach((d,i)=>fP.add(new Option(`Report ${i+1} · ${d}`, i)));
+[...new Set(TEAMS.map(t=>t.college))].sort().forEach(c=>fC.add(new Option(c,c)));
+fP.value=S.p;
+
+// ---------- metrics ----------
+function teamAt(t,p){
+  const subs=t.members.map(m=>m[p]).filter(x=>x.sub);
+  const avg=k=>subs.length? subs.reduce((a,x)=>a+x[k],0)/subs.length : null;
+  const o={rate:subs.length/t.n, got:subs.length};
+  DIMS.forEach(d=>o[d.k]=avg(d.k));
+  return o;
+}
+function status(t,p){
+  const now=teamAt(t,p), ref=teamAt(t,Math.max(0,p-2));
+  const drop = (now.momentum??0) - (ref.momentum??0);
+  const why=[];
+  let lvl=0;
+  if(now.rate<.6){lvl=2;why.push(`only ${now.got} of ${t.n} submitted`)}
+  else if(now.rate<.8){lvl=Math.max(lvl,1);why.push(`${t.n-now.got} report${t.n-now.got>1?'s':''} missing`)}
+  if(now.momentum!=null && now.momentum<3.3){lvl=2;why.push('low momentum')}
+  if(p>=2 && drop<=-.5){lvl=2;why.push(`momentum down ${Math.abs(drop).toFixed(1)}`)}
+  else if(p>=2 && drop<=-.25){lvl=Math.max(lvl,1);why.push(`momentum slipping`)}
+  return {lvl, why:why.join(', ')||'steady', now, drop};
+}
+const STATUS=[['good','✓','On track'],['warn','!','Watch'],['crit','✕','Check in']];
+const pill = l => `<span class="pill"><span class="ic ${STATUS[l][0]}">${STATUS[l][1]}</span>${STATUS[l][2]}</span>`;
+function inView(){
+  return TEAMS.filter(t=>!S.college||t.college===S.college).filter(t=>S.show==='all'||status(t,S.p).lvl>0);
+}
+function pooled(teams,p){
+  const all=teams.flatMap(t=>t.members.map(m=>m[p]));
+  const subs=all.filter(x=>x.sub);
+  const o={rate: all.length? subs.length/all.length : 0, got:subs.length, n:all.length};
+  DIMS.forEach(d=>o[d.k]= subs.length? subs.reduce((a,x)=>a+x[d.k],0)/subs.length : null);
+  return o;
+}
+
+// ---------- tooltip ----------
+const tip=$('#tip');
+function showTip(html,e){tip.innerHTML=html;tip.style.opacity=1;moveTip(e)}
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{
+  el.addEventListener('mouseenter',e=>showTip(el.dataset.tip,e));
+  el.addEventListener('mousemove',moveTip);
+  el.addEventListener('mouseleave',hideTip);
+})}
+
+// ---------- KPIs ----------
+function kpis(teams){
+  const p=S.p, now=pooled(teams,p), prev=p? pooled(teams,p-1):null;
+  const flagged=teams.filter(t=>status(t,p).lvl===2).length;
+  const scholars=teams.reduce((a,t)=>a+t.n,0);
+  const colleges=new Set(teams.map(t=>t.college)).size;
+  const d = prev&&now.momentum!=null&&prev.momentum!=null ? now.momentum-prev.momentum : null;
+  const arrow = d==null?'':(d>=0?'▲':'▼');
+  $('#kpis').innerHTML=`
+   <div class="kpi"><div class="label">Teams · Scholars</div><div class="val">${teams.length} · ${scholars}</div><div class="note">across ${colleges} college${colleges===1?'':'s'}</div></div>
+   <div class="kpi"><div class="label">Reports submitted</div><div class="val">${Math.round(now.rate*100)}%</div><div class="note">${now.got} of ${now.n} for report ${p+1}</div></div>
+   <div class="kpi"><div class="label">Avg momentum</div><div class="val">${now.momentum==null?'–':now.momentum.toFixed(2)}</div><div class="note">${d==null?'first report':`<span class="delta">${arrow} ${Math.abs(d).toFixed(2)}</span> vs last report`}</div></div>
+   <div class="kpi"><div class="label">Avg learning</div><div class="val">${now.learning==null?'–':now.learning.toFixed(2)}</div><div class="note">out of 5</div></div>
+   <div class="kpi ${flagged?'alert':''}"><div class="label">Teams to check in with</div><div class="val">${flagged}</div><div class="note">${pill(flagged?2:0)}</div></div>`;
+}
+
+// ---------- line chart ----------
+function line(teams){
+  const P=S.p+1, W=cw('#line',300,760), H=W<500?240:280, m={l:34,r:118,t:12,b:30};
+  const series=DIMS.map(d=>({...d, v:[...Array(P)].map((_,p)=>pooled(teams,p)[d.k])}));
+  const vals=series.flatMap(s=>s.v).filter(v=>v!=null);
+  const lo=Math.min(3,Math.floor(Math.min(...vals)*2)/2), hi=5;
+  const x=i=> P===1? m.l+(W-m.l-m.r)/2 : m.l+i*(W-m.l-m.r)/(P-1);
+  const y=v=> m.t+(hi-v)*(H-m.t-m.b)/(hi-lo);
+  let g='';
+  for(let v=lo; v<=hi+1e-9; v+=.5){g+=`<line x1=${m.l} x2=${W-m.r} y1=${y(v)} y2=${y(v)} stroke="#ece9e0"/><text x=${m.l-8} y=${y(v)+4} font-size=12 text-anchor=end fill="#666">${v.toFixed(1)}</text>`}
+  for(let i=0;i<P;i++) g+=`<text x=${x(i)} y=${H-8} font-size=12 text-anchor=middle fill="#666">R${i+1}</text>`;
+  series.forEach(s=>{
+    const pts=s.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    g+=`<polyline fill=none stroke="${s.c}" stroke-width=2 stroke-linejoin=round stroke-linecap=round points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    pts.forEach(([a,b])=>g+=`<circle cx=${a} cy=${b} r=4 fill="${s.c}" stroke="#fff" stroke-width=2 />`);
+  });
+  // direct end labels, nudged apart
+  const ends=series.map(s=>({s,y:y(s.v[P-1]??lo)})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<15) ends[i].y=ends[i-1].y+15;
+  ends.forEach(e=>g+=`<text x=${x(P-1)+10} y=${e.y+4} font-size=12.5 font-weight=600>${e.s.name} ${e.s.v[P-1]?.toFixed(1)??''}</text>`);
+  g+=`<line id=xh y1=${m.t} y2=${H-m.b} stroke="#151515" stroke-dasharray="3 3" opacity=0 />`;
+  g+=`<rect id=hit x=${m.l-10} y=${m.t} width=${W-m.l-m.r+20} height=${H-m.t-m.b} fill=transparent />`;
+  $('#line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average self-ratings by report">${g}</svg>`;
+  $('#lineLegend').innerHTML=series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('');
+  const svg=$('#line svg'), xh=svg.querySelector('#xh'), hit=svg.querySelector('#hit');
+  const near=e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;let b=0,bd=1e9;for(let i=0;i<P;i++){const d=Math.abs(x(i)-px);if(d<bd){bd=d;b=i}}return b};
+  hit.addEventListener('mousemove',e=>{const i=near(e);xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity',.5);
+    showTip(`<b>Report ${i+1} · ${PERIODS[i]}</b><br>`+series.map(s=>`<span class=sw style="background:${s.c}"></span>${s.name}: ${s.v[i]==null?'–':s.v[i].toFixed(2)}`).join('<br>'),e)});
+  hit.addEventListener('mouseleave',()=>{xh.setAttribute('opacity',0);hideTip()});
+  $('#lineTable').innerHTML=`<table><thead><tr><th>Report</th>${series.map(s=>`<th class=num>${s.name}</th>`).join('')}</tr></thead><tbody>${[...Array(P)].map((_,i)=>`<tr><td>R${i+1} · ${PERIODS[i]}</td>${series.map(s=>`<td class=num>${s.v[i]==null?'–':s.v[i].toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+// ---------- submission bars ----------
+function subs(teams){
+  const rows=teams.map(t=>({t,...teamAt(t,S.p)})).sort((a,b)=>b.rate-a.rate);
+  const W=cw('#subs',300,620), narrow=W<460, bh=18, gap=narrow?26:8, lw=narrow?0:178, top=narrow?18:0;
+  const H=Math.max(1,rows.length)*(bh+gap)+top+22, vw=W-lw-44;
+  const x=v=>lw+v*vw;
+  let g=`<line x1=${x(.8)} x2=${x(.8)} y1=0 y2=${H-18} stroke="var(--target)" stroke-width=1.5 stroke-dasharray="4 3"/><text x=${x(.8)} y=${H-4} font-size=11.5 text-anchor=middle fill="#666">80% goal</text>`;
+  rows.forEach((r,i)=>{
+    const yy=top+i*(bh+gap), w=Math.max(4,r.rate*vw);
+    g+=`<g data-tip="<b>${r.t.name}</b><br>${r.got} of ${r.t.n} submitted report ${S.p+1}"><rect x=0 y=${yy-3-(narrow?17:0)} width=${W} height=${bh+6+(narrow?17:0)} fill=transparent />
+      ${narrow?`<text x=0 y=${yy-5} font-size=12.5>${r.t.name}</text>`:`<text x=${lw-8} y=${yy+13} font-size=12.5 text-anchor=end>${r.t.name}</text>`}
+      <rect x=${lw} y=${yy} width=${w} height=${bh} rx=4 fill="var(--bar)" />
+      <text x=${lw+w+6} y=${yy+13} font-size=12.5 font-weight=600>${Math.round(r.rate*100)}%</text></g>`;
+  });
+  $('#subs').innerHTML=rows.length?`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Submission rate by team">${g}</svg>`:'<p class=hint>No teams match these filters.</p>';
+  bindTips($('#subs'));
+}
+
+// ---------- team table ----------
+function spark(t){
+  const v=[...Array(S.p+1)].map((_,p)=>teamAt(t,p).momentum).filter(x=>x!=null);
+  if(v.length<2) return '';
+  const W=80,H=24,x=i=>2+i*(W-4)/(v.length-1),y=a=>H-2-(a-1)*(H-4)/4;
+  return `<svg width=${W} height=${H} viewBox="0 0 ${W} ${H}" style="width:${W}px" aria-hidden=true><polyline fill=none stroke="var(--s1)" stroke-width=2 stroke-linejoin=round points="${v.map((a,i)=>x(i)+','+y(a)).join(' ')}"/><circle cx=${x(v.length-1)} cy=${y(v[v.length-1])} r=3 fill="var(--s1)"/></svg>`;
+}
+function table(teams){
+  const rows=teams.map(t=>({t,s:status(t,S.p)})).sort((a,b)=>b.s.lvl-a.s.lvl||a.s.now.rate-b.s.now.rate||(a.s.now.momentum??0)-(b.s.now.momentum??0));
+  $('#teams tbody').innerHTML=rows.map(({t,s})=>`<tr tabindex=0 data-id=${t.id} class="${S.sel===t.id?'sel':''}">
+    <td><b>${t.name}</b></td><td>${t.college}</td><td class=num>${t.n}</td><td class=num>${s.now.got}/${t.n}</td>
+    <td class=num>${s.now.momentum==null?'–':s.now.momentum.toFixed(1)}</td><td>${spark(t)}</td><td>${pill(s.lvl)}</td><td style="white-space:normal;min-width:180px">${s.why}</td></tr>`).join('')
+    || `<tr><td colspan=8 class=hint>No teams match these filters.</td></tr>`;
+  $('#teams tbody').querySelectorAll('tr[data-id]').forEach(tr=>{
+    const go=()=>{S.sel=+tr.dataset.id;render();$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    tr.addEventListener('click',go);
+    tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+}
+
+// ---------- team detail ----------
+function detail(){
+  const el=$('#detail');
+  const t=TEAMS.find(x=>x.id===S.sel);
+  if(!t){el.classList.remove('on');el.innerHTML='';return}
+  const s=status(t,S.p), first=teamAt(t,0);
+  const missing=t.members.map((m,i)=>({i,miss:m.slice(0,S.p+1).filter(x=>!x.sub).length,now:!m[S.p].sub})).filter(x=>x.now);
+  el.classList.add('on');
+  el.innerHTML=`<div class=cardhead><div><h2>${t.name}</h2><p class=hint>${t.college} · ${t.n} scholars · Report ${S.p+1} (${PERIODS[S.p]})</p></div>${pill(s.lvl)}</div>
+   <div class=dims>${DIMS.map(d=>{const v=s.now[d.k],f=first[d.k];return `<div class=dim style="border-top:3px solid ${d.c}"><span>${d.name}</span><b>${v==null?'–':v.toFixed(1)}</b><span>${f==null||v==null?'':(v-f>=0?'▲ ':'▼ ')+Math.abs(v-f).toFixed(1)+' since report 1'}</span></div>`}).join('')}</div>
+   <p style="margin:0 0 12px">${missing.length?`<b>${missing.length} scholar${missing.length>1?'s':''}</b> haven't turned in report ${S.p+1}: ${missing.map(x=>`Scholar ${String.fromCharCode(65+x.i)}`).join(', ')}.`:'Everyone turned in this report.'} ${s.lvl?`Flagged because: ${s.why}.`:''}</p>
+   <div class=btnrow><button class=gold id=draft type=button>✉ Draft check-in email</button><button class=ghost id=closeD type=button>Close</button></div>`;
+  $('#closeD').onclick=()=>{S.sel=null;render()};
+  $('#draft').onclick=()=>openDraft(t,s,missing);
+}
+function openDraft(t,s,missing){
+  $('#dlgTitle').textContent=`Check-in: ${t.name}`;
+  const ask = missing.length
+    ? `I noticed ${missing.length} report${missing.length>1?'s are':' is'} still missing for Report ${S.p+1}, due ${PERIODS[S.p]}. Could you remind your team to submit ${missing.length>1?"them":"it"} this week? Here is the link again: [form link].`
+    : `Thank you for keeping your team's reports up to date.`;
+  const care = s.lvl===2 ? `\n\nThe latest reports also suggest the project may have slowed down a bit. Would a quick 15-minute check-in be helpful? I'm happy to share resources or connect you with your faculty mentor.` : '';
+  $('#dlgText').value=`Subject: ${t.name}: quick check-in on progress reports\n\nHi [Team Leader name],\n\nI hope the semester is going well! ${ask}${care}\n\nThe next Team Leader Mentorship Meeting is [date] at [time]. Feel free to bring any questions.\n\nBest,\nMaria\nGraduate Ambassador`;
+  $('#dlg').showModal();
+}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dlgText').value);$('#copy').textContent='Copied ✓'}catch{$('#dlgText').select()}setTimeout(()=>$('#copy').textContent='Copy text',1500)};
+$('#close').onclick=()=>$('#dlg').close();
+
+// ---------- certificate tracker ----------
+function cert(teams){
+  const p=S.p; let c=[0,0,0];
+  teams.forEach(t=>t.members.forEach(m=>{const miss=m.slice(0,p+1).filter(x=>!x.sub).length;c[miss===0?0:miss===1?1:2]++}));
+  const tot=c[0]+c[1]+c[2], W=cw('#cert',300,620), gap=2;
+  const lab=['On track (no missed reports)','Missed 1 report','Missed 2+ reports'];
+  let x=0, g='';
+  c.forEach((v,i)=>{ if(!v) return; const w=(W-gap*2)*v/tot;
+    g+=`<rect data-tip="<b>${lab[i]}</b><br>${v} of ${tot} scholars (${Math.round(v/tot*100)}%)" x=${x} y=0 width=${w} height=34 rx=4 fill="var(--${STATUS[i][0]})"/>`;
+    if(w>34) g+=`<text x=${x+w/2} y=22 font-size=13 font-weight=700 text-anchor=middle style="fill:${i===1?'#151515':'#fff'}">${v}</text>`;
+    x+=w+gap; });
+  $('#cert').innerHTML= tot? `<svg viewBox="0 0 ${W} 36" role="img" aria-label="Scholars by missed reports">${g}</svg>
+    <div class=legend style="margin-top:10px">${c.map((v,i)=>`<span>${pill(i).replace(STATUS[i][2],lab[i])}<b>${v}</b></span>`).join('')}</div>
+    <p class=hint style="margin:6px 0 0">${Math.round(c[0]/tot*100)}% of scholars are on pace to be certified this semester.</p>` : '<p class=hint>No teams match these filters.</p>';
+  bindTips($('#cert'));
+}
+
+// ---------- meetings ----------
+function meet(teams){
+  const M=MONTH_OF[S.p]+1, n=teams.length, W=cw('#meet',300,620),H=190,m={l:34,r:10,t:22,b:28};
+  if(!n){$('#meet').innerHTML='<p class=hint>No teams match these filters.</p>';return}
+  const bw=Math.min(70,(W-m.l-m.r)/4-24), y=v=>m.t+(1-v)*(H-m.t-m.b);
+  let g='';
+  [0,.5,1].forEach(v=>g+=`<line x1=${m.l} x2=${W-m.r} y1=${y(v)} y2=${y(v)} stroke="#ece9e0"/><text x=${m.l-6} y=${y(v)+4} font-size=11.5 text-anchor=end fill="#666">${v*100}%</text>`);
+  MONTHS.forEach((mo,i)=>{
+    const cx=m.l+(i+.5)*(W-m.l-m.r)/4;
+    g+=`<text x=${cx} y=${H-8} font-size=12.5 text-anchor=middle fill="#666">${mo}</text>`;
+    if(i>=M){g+=`<text x=${cx} y=${y(0)-6} font-size=11.5 text-anchor=middle fill="#999">upcoming</text>`;return}
+    const a=teams.filter(t=>t.meet[i]).length, v=a/n, h=Math.max(4,y(0)-y(v));
+    g+=`<g data-tip="<b>${mo} meeting</b><br>${a} of ${n} Team Leaders attended"><rect x=${cx-bw/2-8} y=${m.t} width=${bw+16} height=${H-m.t-m.b} fill=transparent />
+       <path d="M${cx-bw/2},${y(0)} v${-(h-4)} q0,-4 4,-4 h${bw-8} q4,0 4,4 v${h-4} z" fill="var(--bar)"/>
+       <text x=${cx} y=${y(0)-h-6} font-size=12.5 font-weight=600 text-anchor=middle>${a}/${n}</text></g>`;
+  });
+  $('#meet').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mentorship meeting attendance by month">${g}</svg>`;
+  bindTips($('#meet'));
+}
+
+// ---------- wiring ----------
+// draw each chart at its real on-screen width so text stays readable on phones
+function cw(sel,lo,hi){const c=$(sel).closest('.card');return Math.round(Math.max(lo,Math.min(hi,(c?c.clientWidth:600)-36)))}
+let rz, lastW=innerWidth;
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;render()}},150)});
+function render(){
+  const teams=inView();
+  if(S.sel!=null && !teams.some(t=>t.id===S.sel)) S.sel=null;
+  kpis(teams); line(teams); subs(teams); table(teams); detail(); cert(teams); meet(teams);
+}
+fP.onchange=()=>{S.p=+fP.value;render()};
+fC.onchange=()=>{S.college=fC.value;render()};
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{S.show=b.dataset.show;document.querySelectorAll('[data-show]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#reset').onclick=()=>{S.p=PERIODS.length-1;S.college='';S.show='all';S.sel=null;fP.value=S.p;fC.value='';document.querySelectorAll('[data-show]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.show==='all'));render()};
+$('#tblToggle').onclick=e=>{const t=$('#lineTable'),on=t.hidden;t.hidden=!on;$('#line').hidden=on;e.target.textContent=on?'Show as chart':'Show as table';e.target.setAttribute('aria-expanded',on)};
+render();
+</script>
+</body>
+</html>
