@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Student Progress</title>
+<meta name="description" content="Concept dashboard: how student project teams are doing, who is on track for a certificate, and who needs a check-in. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --text:#222; --muted:#5f5f5f; --line:#1c1c1c; --soft:#e9e5da;
+  --gold:#FFC904; --gold-d:#a77f00; --paper:#fbfaf6;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d;
+  --head:"Oswald","Arial Narrow",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Nunito Sans","Segoe UI",system-ui,sans-serif;color:var(--text);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:var(--paper) radial-gradient(#d9d4c6 1px,transparent 1.2px) 0 0/22px 22px}
+.page{max-width:1280px;margin:0 auto;padding:0 18px 30px}
+
+/* top strip + title, like the capstone infographic */
+.strip{background:var(--ink);color:#fff;font-family:var(--head);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:15px;
+  display:flex;justify-content:space-between;gap:10px;padding:8px 18px;border-radius:0 0 14px 14px;border-bottom:4px solid var(--gold)}
+.strip a{color:var(--gold);text-decoration:none}
+.title{text-align:center;padding:16px 0 4px}
+h1{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(30px,4.6vw,54px);line-height:1;margin:0;color:var(--ink);letter-spacing:.01em}
+h1 span{color:var(--gold-d)}
+.title p{margin:8px 0 0;font-size:16.5px}
+.title .src{color:#1b5fb8;font-weight:700;margin-top:2px}
+.picker{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+.picker b{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:14px;margin-right:4px}
+.picker label{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.picker{gap:14px 22px}
+.picker select{font-family:"Nunito Sans",sans-serif;font-size:15px;font-weight:800;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1.8px solid var(--ink);border-radius:999px;padding:8px 40px 8px 16px;min-width:180px;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:0 3px 0 var(--gold)}
+.picker select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.heat tr.on td{outline:2.5px solid var(--ink);outline-offset:-1px}
+.heat tr.on td:first-child{outline:0;color:var(--gold-d);font-weight:800}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* panels with numbered tab headers */
+.panel{position:relative;background:#fff;border:1.6px solid var(--line);border-radius:12px;padding:30px 18px 16px;min-width:0}
+.tab{position:absolute;top:-15px;left:14px;right:14px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.tab span{background:var(--ink);color:#fff;font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:16.5px;
+  padding:3px 14px 3px 4px;border-radius:7px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tab i{font-style:normal;background:var(--gold);color:var(--ink);width:26px;height:26px;border-radius:5px;display:grid;place-items:center;font-size:16px;flex:none}
+.ask{color:#1b5fb8;font-weight:700;font-size:14px;margin:0 0 8px;text-align:center}
+.grid{display:grid;gap:30px 16px;margin-top:18px}
+.g1{grid-template-columns:1fr}
+.g3{grid-template-columns:.85fr 1.45fr 1.15fr}
+.g3b{grid-template-columns:1.35fr 1fr .9fr}
+
+/* 1 · metrics explained */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr)}
+.metric{display:flex;gap:12px;align-items:flex-start;padding:4px 14px}
+.metric+.metric{border-left:1.5px solid var(--soft)}
+.metric svg{width:54px;height:54px;flex:none}
+.metric h3{font-family:var(--head);font-weight:600;text-transform:uppercase;font-size:17px;margin:0 0 2px;letter-spacing:.02em}
+.metric p{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:"Nunito Sans","Segoe UI",sans-serif}
+
+/* keys */
+.keys{display:grid;gap:6px;margin-top:8px}
+.key{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.key b{margin-left:auto}
+.ic{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;flex:none}
+.ic.good{background:var(--good)} .ic.warn{background:var(--warn);color:var(--ink)} .ic.crit{background:var(--crit)}
+
+/* 3 · heatmap */
+.heat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:13.5px}
+.heat col.n{width:36%}
+.heat th{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1.15;padding:5px 4px;background:var(--ink);color:#fff;border-radius:4px}
+.heat th:first-child{background:none;color:var(--ink);text-align:left}
+.heat td{text-align:center;font-weight:800;padding:5px 4px;border-radius:4px}
+.heat td:first-child{text-align:left;font-weight:700;padding-left:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:8px;justify-content:flex-end}
+.scale i{width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#e8f6ea,#8fd49b,#2e9e48,#0d5f22)}
+.note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0}
+
+/* conclusion */
+.concl{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:start}
+.concl p{margin:0 0 10px;font-size:14.5px}
+.who{display:grid;gap:8px}
+.who div{display:flex;align-items:center;gap:10px;border:1.5px solid var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}
+.who b{display:block}
+.who small{color:var(--muted);font-weight:600;font-size:12.5px}
+.who div{flex-wrap:wrap}
+.who span:not(.ic){flex:1 1 calc(100% - 34px);min-width:0}
+.who button{margin-left:30px!important;font:inherit;font-size:13px;font-weight:800;border:1.5px solid var(--ink);background:var(--gold);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.take{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.take li{display:flex;gap:10px;font-weight:700;font-size:14.5px;color:#1b5fb8;line-height:1.3}
+.take li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:4px;background:#1f7a3a;color:#fff;display:grid;place-items:center;font-size:12px;margin-top:1px}
+
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;font-weight:700;margin-top:6px}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.heat .sh{display:none}
+@media(max-width:720px){.heat .lg{display:none}.heat .sh{display:inline}.heat td:first-child{white-space:normal;font-size:12.5px;line-height:1.2}.heat col.n{width:40%}}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:18px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:50;max-width:240px}
+.tip b{color:var(--gold)}
+dialog{border:0;border-radius:14px;padding:0;max-width:540px;width:calc(100% - 32px);box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:20px 22px}
+.dlg h3{margin:0;font-family:var(--head);text-transform:uppercase;font-weight:600}
+.dlg p{margin:2px 0 0;color:var(--muted);font-size:14px}
+textarea{width:100%;min-height:230px;font:inherit;font-size:14px;border:1.5px solid #ccc;border-radius:10px;padding:10px;margin:12px 0}
+.btns{display:flex;gap:10px}
+.btns button{font:inherit;font-size:14px;font-weight:800;border-radius:999px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--ink);background:#fff}
+.btns .main{background:var(--ink);color:#fff}
+
+@media(max-width:1100px){.g3,.g3b{grid-template-columns:1fr 1fr}.g3>:first-child{grid-column:span 2}.g3b>:first-child{grid-column:span 2}.metrics{grid-template-columns:repeat(3,1fr)}.metric:nth-child(4){border-left:0}}
+@media(max-width:720px){.g3,.g3b{grid-template-columns:1fr}.g3>:first-child,.g3b>:first-child{grid-column:auto}.metrics{grid-template-columns:1fr 1fr}.metric{border-left:0!important;padding:8px 4px}.strip{font-size:12px}.strip span:nth-child(2){display:none}.tab span{font-size:14.5px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="strip"><span>Student progress dashboard</span><span>Concept · sample data</span></div>
+
+  <div class="title">
+    <h1>Track Student <span>Progress</span></h1>
+    <p>See how each student project is doing, using biweekly progress reports.</p>
+    <p class="src">All projects and numbers are made up for this concept.</p>
+  </div>
+  <div class="picker"><label>Project <select id="fTeam"></select></label><label>Report <select id="fPeriod"></select></label></div>
+
+  <div class="grid g1">
+    <section class="panel">
+      <div class="tab"><span><i>1</i>What students rate</span></div>
+      <div class="metrics">
+        <div class="metric"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="var(--s1)" stroke-width="3"/><path d="M14 35l9-9 6 6 11-12" fill="none" stroke="var(--s1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 20h7v7" fill="none" stroke="var(--s1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3 style="color:var(--s1)">Momentum</h3><p>Is the project moving forward?</p></div></div>
+        <div class="metric"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="var(--s2)" stroke-width="3"/><path d="M27 13l4 8.5 9 1.2-6.6 6.2 1.7 9L27 33.6l-8.1 4.3 1.7-9-6.6-6.2 9-1.2z" fill="none" stroke="var(--s2)" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div><h3 style="color:var(--s2)">Confidence</h3><p>Do students feel sure of their skills?</p></div></div>
+        <div class="metric"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="var(--s3)" stroke-width="3"/><circle cx="20" cy="21" r="5" fill="none" stroke="var(--s3)" stroke-width="3"/><circle cx="34" cy="21" r="5" fill="none" stroke="var(--s3)" stroke-width="3"/><path d="M11 38c1.5-6 5-8 9-8s7.5 2 9 8M25 38c1.5-6 5-8 9-8s7.5 2 9 8" fill="none" stroke="var(--s3)" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><h3 style="color:#00957a">Contributions</h3><p>Is everyone doing their part?</p></div></div>
+        <div class="metric"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="var(--s4)" stroke-width="3"/><path d="M27 17c-4-3-9-3-13-1v20c4-2 9-2 13 1 4-3 9-3 13-1V16c-4-2-9-2-13 1zM27 17v20" fill="none" stroke="var(--s4)" stroke-width="3" stroke-linejoin="round"/></svg>
+          <div><h3 style="color:var(--gold-d)">Learning</h3><p>Are students learning new things?</p></div></div>
+        <div class="metric"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="17" y="14" width="20" height="26" rx="3" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M22 23h10M22 29h10M22 35h6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
+          <div><h3>Progress report</h3><p>Every 2 weeks, each student rates these from 1 to 5.</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid g3">
+    <section class="panel">
+      <div class="tab"><span><i>2</i>Certificates</span></div>
+      <p class="ask">Who is on track to earn a certificate?</p>
+      <div id="pie"></div>
+      <div class="keys" id="pieKeys"></div>
+      <p class="note">Students need every report to earn one.</p>
+    </section>
+    <section class="panel">
+      <div class="tab"><span><i>3</i>Team check-up</span></div>
+      <p class="ask">How is each team doing on this report?</p>
+      <div id="heat"></div>
+      <div class="scale">LOW <i></i> HIGH</div>
+    </section>
+    <section class="panel">
+      <div class="tab"><span><i>4</i>Over the semester</span></div>
+      <p class="ask">How do students feel as the semester goes on?</p>
+      <div id="line"></div>
+    </section>
+  </div>
+
+  <div class="grid g3b">
+    <section class="panel">
+      <div class="tab"><span><i>5</i>Reports turned in</span></div>
+      <p class="ask">Which teams turned in every report?</p>
+      <div id="bars"></div>
+    </section>
+    <section class="panel">
+      <div class="tab"><span><i>✉</i>Who needs a check-in?</span></div>
+      <div class="concl">
+        <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="33" fill="#1f7a3a"/><path d="M35 17c-7 0-12 5-12 12v9l-4 6h32l-4-6v-9c0-7-5-12-12-12zM30 48a5 5 0 0010 0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <div><p id="conclText"></p><div class="who" id="who"></div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="tab"><span><i>★</i>Key takeaways</span></div>
+      <ul class="take" id="take"></ul>
+    </section>
+  </div>
+
+  <p class="foot">A concept dashboard. Projects and numbers are randomly generated. A real version could be built in Power BI from Microsoft Forms responses.</p>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<dialog id="dlg"><div class="dlg">
+  <h3 id="dlgTitle">Check-in email</h3>
+  <p>Copy this into Outlook and edit before sending.</p>
+  <textarea id="dlgText"></textarea>
+  <div class="btns"><button class="main" id="copy" type="button">Copy text</button><button id="close" type="button">Close</button></div>
+</div></dialog>
+
+<script>
+// ---------- sample data (same every visit) ----------
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(2027);
+const gauss=()=>{let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const PERIODS=['Jan 29','Feb 12','Feb 26','Mar 12','Mar 26','Apr 9','Apr 23'];
+const DIMS=[
+  {k:'momentum',name:'Momentum',c:'#257de0'},
+  {k:'confidence',name:'Confidence',c:'#f47230'},
+  {k:'contrib',name:'Contributions',c:'#00b894'},
+  {k:'learning',name:'Learning',c:'#f2a600'}
+];
+const TEAM_DEF=[
+  ['Coastal Water Sensors','Engineering',6,4.0,.03,.95,0],
+  ['Microplastics in Lakes','Sciences',5,3.9,.02,.93,0],
+  ['Aging & Mobility Study','Health',7,4.2,-.16,.94,-.07,3],
+  ['Community Nutrition Survey','Health',4,3.8,.05,.97,0],
+  ['Animated Short Film','Arts & Humanities',8,4.1,0,.9,-.01],
+  ['Solar Bench Prototype','Engineering',5,3.7,.06,.95,0],
+  ['Small Business Survey','Business',3,3.9,-.1,.85,-.06,1],
+  ['Soil Microbes Lab','Sciences',6,3.8,.02,.88,0],
+  ['AI Study Helper','Engineering',7,4.0,.01,.93,0],
+  ['Oral Histories Project','Arts & Humanities',4,4.0,.03,.96,0],
+  ['Sleep & Stress in Students','Health',6,3.7,-.05,.86,-.03,2],
+  ['Financial Literacy Workshops','Business',5,3.8,.04,.94,0]
+];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const TEAMS=TEAM_DEF.map((d,i)=>{
+  let [name,college,n,base,trend,p0,pt,start=0]=d; name=`Project ${i+1}`;
+  const members=[...Array(n)].map(()=>{
+    const off=gauss()*.35;
+    return PERIODS.map((_,t)=>{
+      const tt=Math.max(0,t-start), sub=R()<clamp(p0+pt*tt,.2,1), lvl=base+off+trend*tt;
+      const r={momentum:lvl+trend*tt*.6+gauss()*.45,confidence:lvl-.45+.09*t+gauss()*.45,contrib:lvl+gauss()*.45,learning:lvl+.3+gauss()*.4};
+      for(const k in r) r[k]=clamp(Math.round(r[k]),1,5);
+      return {sub,...r};
+    });
+  });
+  return {id:i,name,college,n,members};
+});
+
+// ---------- numbers ----------
+const S={p:PERIODS.length-1, team:null};
+const sel=()=>S.team==null?TEAMS:[TEAMS[S.team]];
+const $=s=>document.querySelector(s);
+function teamAt(t,p){
+  const subs=t.members.map(m=>m[p]).filter(x=>x.sub);
+  const o={got:subs.length,rate:subs.length/t.n};
+  DIMS.forEach(d=>o[d.k]=subs.length?subs.reduce((a,x)=>a+x[d.k],0)/subs.length:null);
+  return o;
+}
+function allAt(p){
+  const xs=sel().flatMap(t=>t.members.map(m=>m[p])), subs=xs.filter(x=>x.sub);
+  const o={got:subs.length,n:xs.length};
+  DIMS.forEach(d=>o[d.k]=subs.reduce((a,x)=>a+x[d.k],0)/subs.length);
+  return o;
+}
+function status(t,p){
+  const now=teamAt(t,p), ref=teamAt(t,Math.max(0,p-2)), miss=t.n-now.got;
+  const drop=(now.momentum??0)-(ref.momentum??0);
+  let lvl=0, why='On track';
+  if(p>=2 && drop<=-.25){lvl=1;why='Momentum is slipping'}
+  if(miss && now.rate<.8){lvl=Math.max(lvl,1);why=`${miss} report${miss>1?'s':''} missing`}
+  if(p>=2 && drop<=-.5){lvl=2;why='Momentum dropped a lot'}
+  if(now.momentum!=null && now.momentum<3.3){lvl=2;why='Momentum is low'}
+  if(now.rate<.6){lvl=2;why=`Only ${now.got} of ${t.n} reports in`}
+  return {lvl,why,now,miss};
+}
+const ST=[['good','✓','On track'],['warn','!','Watch'],['crit','✕','Check in']];
+
+// ---------- tooltip ----------
+const tip=$('#tip');
+const showTip=(h,e)=>{tip.innerHTML=h;tip.style.opacity=1;moveTip(e)};
+function moveTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+const hideTip=()=>tip.style.opacity=0;
+function bindTips(root){root.querySelectorAll('[data-tip]').forEach(el=>{el.onmouseenter=e=>showTip(el.dataset.tip,e);el.onmousemove=moveTip;el.onmouseleave=hideTip})}
+const cw=sel=>{const c=$(sel).closest('.panel');return Math.round(clamp((c?c.clientWidth:500)-36,260,760))};
+
+// ---------- report picker ----------
+$('#fTeam').innerHTML='<option value="">All projects</option>'+TEAMS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+$('#fPeriod').innerHTML=PERIODS.map((d,i)=>`<option value="${i}">Report ${i+1} · ${d}</option>`).join('');
+$('#fPeriod').value=S.p;
+$('#fTeam').onchange=e=>{S.team=e.target.value===''?null:+e.target.value;render()};
+$('#fPeriod').onchange=e=>{S.p=+e.target.value;render()};
+
+// ---------- 2 · pie ----------
+function pie(){
+  const c=[0,0,0];
+  sel().forEach(t=>t.members.forEach(m=>{const miss=m.slice(0,S.p+1).filter(x=>!x.sub).length;c[miss===0?0:miss===1?1:2]++}));
+  const tot=c[0]+c[1]+c[2], W=240, r=100, cx=W/2, cy=W/2;
+  const col=['var(--good)','var(--warn)','var(--crit)'], lab=['On track','Missed 1 report','Missed 2 or more'];
+  let a=-Math.PI/2, g='';
+  c.forEach((v,i)=>{
+    if(!v) return;
+    const sw=v/tot*2*Math.PI, a1=a+sw, P=t=>[cx+r*Math.cos(t),cy+r*Math.sin(t)];
+    const [x0,y0]=P(a),[x1,y1]=P(a1), mid=a+sw/2, pct=Math.round(v/tot*100);
+    g+=`<path data-tip="<b>${lab[i]}</b><br>${v} students (${pct}%)" d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${sw>Math.PI?1:0} 1 ${x1},${y1} Z" fill="${col[i]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+    if(pct>=6) g+=`<text x=${cx+r*.62*Math.cos(mid)} y=${cy+r*.62*Math.sin(mid)+7} text-anchor=middle font-size=${pct>=15?22:16} font-weight=800 style="fill:${i===1?'#141414':'#fff'};pointer-events:none">${pct}%</text>`;
+    a=a1;
+  });
+  $('#pie').innerHTML=`<svg viewBox="0 0 ${W} ${W}" style="max-width:230px;margin:0 auto" role="img" aria-label="Students by certificate status">${g}</svg>`;
+  $('#pieKeys').innerHTML=c.map((v,i)=>`<div class="key"><span class="ic ${ST[i][0]}">${ST[i][1]}</span>${lab[i]}<b>${v} student${v===1?'':'s'}</b></div>`).join('');
+  bindTips($('#pie'));
+  return Math.round(c[0]/tot*100);
+}
+
+// ---------- 3 · heatmap ----------
+const GREENS=['#e8f6ea','#bfe6c6','#8fd49b','#5dbb70','#2e9e48','#167a33','#0d5f22'];
+function heatColor(v,lo,hi){const i=Math.round(clamp((v-lo)/(hi-lo),0,1)*(GREENS.length-1));return [GREENS[i], i>=4?'#fff':'#141414']}
+function heat(){
+  const cols=[{...DIMS[0],short:'Mom.'},{...DIMS[1],short:'Conf.'},{...DIMS[3],short:'Learn'},{k:'rate',name:'Reports in',short:'Rep.'}];
+  const rows=TEAMS.map(t=>({t,v:teamAt(t,S.p)})).sort((a,b)=>(b.v.momentum??0)-(a.v.momentum??0));
+  const cell=(v,k)=>{ if(v==null) return `<td style="background:#f1f1f1">–</td>`;
+    const [bg,fg]=k==='rate'?heatColor(v,.4,1):heatColor(v,3,4.6);
+    return `<td style="background:${bg};color:${fg}">${k==='rate'?Math.round(v*100)+'%':v.toFixed(1)}</td>`};
+  $('#heat').innerHTML=`<table class="heat"><colgroup><col class="n">${cols.map(()=>"<col>").join("")}</colgroup><thead><tr><th>Team</th>${cols.map(c=>`<th><span class=lg>${c.name}</span><span class=sh>${c.short}</span></th>`).join('')}</tr></thead><tbody>${
+    rows.map(({t,v})=>`<tr class="${S.team===t.id?'on':''}" title="${t.name} · ${t.college}"><td>${t.name}</td>${cols.map(c=>cell(v[c.k],c.k)).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+// ---------- 4 · line chart with a callout ----------
+function line(){
+  const P=S.p+1, W=cw('#line'), H=Math.round(clamp(W*.78,240,380)), m={l:30,r:16,t:16,b:30};
+  const series=DIMS.map(d=>({...d,v:[...Array(P)].map((_,p)=>allAt(p)[d.k])}));
+  const all=series.flatMap(s=>s.v), lo=Math.floor(Math.min(...all)*2)/2-.25, hi=Math.min(5,Math.ceil(Math.max(...all)*2)/2+.25);
+  const x=i=>P===1?m.l+(W-m.l-m.r)/2:m.l+i*(W-m.l-m.r)/(P-1);
+  const y=v=>m.t+(hi-clamp(v,lo,hi))*(H-m.t-m.b)/(hi-lo);
+  let g='';
+  for(let v=Math.ceil(lo*2)/2;v<=hi+1e-9;v+=.5) g+=`<line x1=${m.l} x2=${W-m.r} y1=${y(v)} y2=${y(v)} stroke="#ece8dd"/><text x=${m.l-8} y=${y(v)+4} font-size=12 text-anchor=end font-weight=700 fill="#5f5f5f">${v.toFixed(1)}</text>`;
+  for(let i=0;i<P;i++) if(W>420||i%2===0||i===P-1) g+=`<text x=${x(i)} y=${H-m.b+18} font-size=11.5 text-anchor=middle font-weight=700 fill="#5f5f5f">${PERIODS[i].replace(' ',' ')}</text>`;
+  series.forEach(s=>{
+    const pts=s.v.map((v,i)=>[x(i),y(v)]);
+    if(P>1){let d=`M${pts[0]}`;for(let i=0;i<pts.length-1;i++){const mx=(pts[i+1][0]-pts[i][0])/2;d+=` C${pts[i][0]+mx},${pts[i][1]} ${pts[i+1][0]-mx},${pts[i+1][1]} ${pts[i+1][0]},${pts[i+1][1]}`}
+      g+=`<path d="${d}" fill=none stroke="${s.c}" stroke-width=3 stroke-linecap=round />`;}
+    pts.forEach(([a,b],i)=>g+=`<g data-tip="<b>${PERIODS[i]}</b><br>${s.name}: ${s.v[i].toFixed(2)} / 5"><circle cx=${a} cy=${b} r=11 fill=transparent /><circle cx=${a} cy=${b} r=${i===P-1?5.5:4} fill="${i===P-1?s.c:'#fff'}" stroke="${s.c}" stroke-width=2.5 /></g>`);
+  });
+  // callout: the measure that changed the most since the first report
+  if(P>2){
+    const best=series.map(s=>({s,d:s.v[P-1]-s.v[0]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];
+    const ax=x(Math.max(1,Math.round((P-1)*.55))), ay=y(best.s.v[Math.max(1,Math.round((P-1)*.55))]);
+    const txt=`${best.s.name} ${best.d>0?'grew':'fell'} the most`;
+    const bw=txt.length*6.9+20, bx=clamp(ax-bw/2,m.l,W-m.r-bw), by=best.d>0?ay+30:ay-56;
+    g+=`<line x1=${ax} y1=${ay} x2=${bx+bw/2} y2=${by+(best.d>0?0:26)} stroke="${best.s.c}" stroke-width=1.5 />
+        <rect x=${bx} y=${by} width=${bw} height=26 rx=7 fill="#fff" stroke="${best.s.c}" stroke-width=1.8 />
+        <text x=${bx+bw/2} y=${by+17.5} text-anchor=middle font-size=12.5 font-weight=800 style="fill:#141414">${txt}</text>`;
+  }
+  $('#line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average ratings across the semester">${g}</svg><div class="lgd">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.name}</span>`).join('')}</div>`;
+  bindTips($('#line'));
+  return series;
+}
+
+// ---------- 5 · ranked bars ----------
+function bars(){
+  const rows=TEAMS.map(t=>{const s=status(t,S.p);const all=t.members.flatMap(m=>m.slice(0,S.p+1));return {t,s,rate:all.filter(x=>x.sub).length/all.length}}).sort((a,b)=>b.rate-a.rate);
+  const W=cw('#bars'), narrow=W<400, lw=narrow?0:Math.min(200,W*.38), bh=17, gap=narrow?24:7, top=narrow?16:0, vw=W-lw-58;
+  const H=rows.length*(bh+gap)+top;
+  const col=['#1f7a3a','#e0a000','#c93233'], band=v=>v>=.9?0:v>=.75?1:2, BL=['90% or more','75 to 89%','Under 75%'];
+  let g='';
+  rows.forEach((r,i)=>{
+    const yy=top+i*(bh+gap), w=Math.max(6,r.rate*vw), pct=Math.round(r.rate*100);
+    g+=`<g opacity="${S.team==null||S.team===r.t.id?1:.25}" data-tip="<b>${r.t.name}</b><br>${pct}% of all reports so far">
+      <rect x=0 y=${yy-(narrow?16:3)} width=${W} height=${bh+(narrow?19:6)} fill=transparent />
+      ${narrow?`<text x=0 y=${yy-4} font-size=12.5 font-weight=700>${r.t.name}</text>`:`<text x=${lw-10} y=${yy+13} font-size=13 font-weight=700 text-anchor=end>${r.t.name}</text>`}
+      <rect x=${lw} y=${yy} width=${w} height=${bh} rx=4 fill="${col[band(r.rate)]}" />
+      <text x=${lw+w+7} y=${yy+13} font-size=13 font-weight=800>${pct}%</text></g>`;
+  });
+  $('#bars').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of reports turned in by team">${g}</svg>
+    <div class="keys" style="grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 16px">${ST.map((s,i)=>`<div class="key"><span class="ic ${s[0]}">${s[1]}</span>${BL[i]}</div>`).join('')}</div>`;
+  bindTips($('#bars'));
+  return rows;
+}
+
+// ---------- conclusion + takeaways ----------
+function concl(onTrack,series){
+  const p=S.p, now=allAt(p);
+  const rows=sel().map(t=>({t,s:status(t,p)})).filter(r=>S.team!=null||r.s.lvl>0).sort((a,b)=>b.s.lvl-a.s.lvl);
+  const crit=rows.filter(r=>r.s.lvl===2);
+  $('#conclText').innerHTML= S.team!=null ? (rows[0].s.lvl? `<b>${rows[0].t.name}</b> could use a check-in this week.` : `<b>${rows[0].t.name}</b> is on track. A quick thank-you email keeps it that way.`) : rows.length
+    ? `<b>${crit.length} team${crit.length===1?'':'s'}</b> need${crit.length===1?'s':''} a check-in now${rows.length>crit.length?`, and <b>${rows.length-crit.length}</b> should be watched`:''}. Reaching out early helps before small problems grow.`
+    : `Every team is on track for this report. 🎉`;
+  $('#who').innerHTML=rows.slice(0,4).map(({t,s})=>`<div><span class="ic ${ST[s.lvl][0]}">${ST[s.lvl][1]}</span><span><b>${t.name}</b><small>${s.why}</small></span><button type="button" data-id="${t.id}">Write email</button></div>`).join('');
+  $('#who').querySelectorAll('button').forEach(b=>b.onclick=()=>draft(TEAMS[+b.dataset.id]));
+  const top=sel().map(t=>({t,v:teamAt(t,p).momentum??0})).sort((a,b)=>b.v-a.v)[0];
+  const P=p+1, grow=P>1?series.map(s=>({s,d:s.v[P-1]-s.v[0]})).sort((a,b)=>b.d-a.d)[0]:null;
+  const items=[
+    `${Math.round(now.got/now.n*100)}% of students turned in this report.`,
+    `${onTrack}% are on track for a certificate.`,
+    grow&&grow.d>0?`${grow.s.name} grew the most since January.`:`Scores are steady so far.`,
+    S.team!=null?`Momentum is ${top.v.toFixed(1)} out of 5.`:`${top.t.name} has the highest momentum.`,
+    S.team!=null?(rows[0].s.lvl?`Status: ${rows[0].s.why.toLowerCase()}.`:'Status: on track.'):`${crit.length} team${crit.length===1?'':'s'} need${crit.length===1?'s':''} a check-in.`
+  ];
+  $('#take').innerHTML=items.map(x=>`<li>${x}</li>`).join('');
+}
+
+function draft(t){
+  const s=status(t,S.p);
+  const ask=s.miss?`I noticed ${s.miss} progress report${s.miss>1?'s are':' is'} still missing from your team. Could you remind them to turn ${s.miss>1?'them':'it'} in this week? Here is the link: [form link].`:'Thank you for keeping your reports up to date!';
+  const care=s.lvl===2?`\n\nThe last few reports also show the project may have slowed down. Would a quick 15-minute check-in help? I'm happy to share resources or connect you with your faculty mentor.`:'';
+  $('#dlgTitle').textContent=`Check-in: ${t.name}`;
+  $('#dlgText').value=`Subject: Quick check-in for ${t.name}\n\nHi [Project lead name],\n\nI hope your semester is going well! ${ask}${care}\n\nThe next project lead meeting is on [date] at [time].\n\nBest,\n[Your name]`;
+  $('#dlg').showModal();
+}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#dlgText').value);$('#copy').textContent='Copied ✓'}catch{$('#dlgText').select()}setTimeout(()=>$('#copy').textContent='Copy text',1500)};
+$('#close').onclick=()=>$('#dlg').close();
+
+function render(){
+  const onTrack=pie(); heat(); const series=line(); bars(); concl(onTrack,series);
+}
+let rz,lastW=innerWidth;
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;render()}},150)});
+render();
+</script>
+</body>
+</html>
