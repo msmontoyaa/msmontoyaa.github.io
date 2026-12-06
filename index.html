@@ -277,21 +277,21 @@ dialog button{position:fixed;top:16px;right:18px;border:0;background:#fff;color:
       <div class="body">
         <div class="num">JavaScript · Interactive dashboard</div>
         <h3>Track Student Progress</h3>
-        <p>A concept dashboard for student project teams. It turns biweekly progress reports into a clear picture of which teams are on track and which need a check-in.</p>
+        <p>I designed a dashboard for a program that runs many student research teams at once. Each student fills out a short progress report every two weeks. This turns those reports into one page that shows which teams are on track and which need a check-in, so staff can step in early instead of finding out at the end of the semester.</p>
         <div class="stats">
-          <div class="stat"><b data-count="12">12</b><span>sample projects to pick from in a dropdown</span></div>
+          <div class="stat"><b data-count="12">12</b><span>sample projects, filterable by project and by report</span></div>
           <div class="stat"><b data-count="4">4</b><span>self-rated scores tracked: momentum, confidence, contributions, learning</span></div>
           <div class="stat"><b data-count="1">1</b><span>click from a flagged team to a drafted check-in email</span></div>
         </div>
         <ul>
-          <li>A heatmap scores every team, and a pie chart shows who is on track for a certificate.</li>
-          <li>Flags teams whose momentum drops or whose reports are missing.</li>
-          <li>Designed for Microsoft Forms → Excel → Power BI. All data is made up.</li>
+          <li><b>What it's for:</b> shows how many reports came in, who is on track for a certificate, and how ratings change over the semester. Teams whose momentum drops or whose reports are missing get flagged automatically.</li>
+          <li><b>How I built it:</b> HTML, CSS and JavaScript, with every chart hand-drawn in SVG (no chart library). The sample data comes from a seeded random generator, so the numbers stay the same on every visit. It works on phones and is hosted on GitHub Pages.</li>
+          <li><b>In real life:</b> students would submit through Microsoft Forms, responses would collect in Excel or SharePoint, and Power BI would refresh this same view. All data here is made up.</li>
         </ul>
-        <div class="tags"><span>Dashboard design</span><span>Heatmap</span><span>Survey data</span><span>Power BI concept</span><span>JavaScript</span></div>
+        <div class="tags"><span>Dashboard design</span><span>UX</span><span>Survey data</span><span>SVG charts</span><span>JavaScript</span><span>Power BI concept</span></div>
         <div class="links"><a class="link" href="student-progress/" target="_blank" rel="noopener">Open live dashboard ↗</a></div>
       </div>
-      <div class="viz"><img loading="lazy" src="images/charts/student-progress.png" alt="Student progress dashboard with a certificate pie chart, team heatmap and trend chart"></div>
+      <div class="viz"><img loading="lazy" src="images/charts/student-progress.png" alt="Black and gold student progress dashboard with reports turned in, a certificate status ring, ratings by report and a project list"></div>
     </article>
 
     <article class="proj rv">
