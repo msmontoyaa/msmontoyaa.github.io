@@ -11,8 +11,8 @@
 <style>
 :root{
   --bg:#e7e4df; --shell:#f1efec; --card:#faf9f7; --ink:#17171d; --mute:#8e8a85; --line:#e4e0da;
-  --grad:linear-gradient(135deg,#f78a5a 0%,#f2687f 55%,#ec5aa6 100%);
-  --coral:#f47560; --pink:#ec5aa6; --blush:#f8d6d1; --yellow:#fbc64c; --dark:#1b1b24;
+  --grad:linear-gradient(135deg,#ffda52 0%,#ffc904 50%,#eeac00 100%);
+  --coral:#ffc904; --pink:#eeac00; --blush:#fcefc0; --yellow:#fbc64c; --dark:#1b1b24;
   --up:#1d9450; --upbg:#ddf3e4; --down:#d9403a; --downbg:#fde2df;
 }
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ button,select,input{font:inherit;color:inherit}
 
 /* sidebar */
 .side{background:var(--dark);display:flex;flex-direction:column;align-items:center;padding:30px 0 26px;gap:8px}
-.logo{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;margin-bottom:34px;box-shadow:0 10px 24px -8px rgba(236,90,166,.7)}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;margin-bottom:34px;box-shadow:0 10px 24px -8px rgba(255,201,4,.55)}
 .nav{width:58px;height:46px;border-radius:16px;display:grid;place-items:center;color:#c9c8d2;cursor:pointer;border:0;background:none;position:relative;transition:background .2s,color .2s}
 .nav:hover{color:#fff;background:rgba(255,255,255,.07)}
 .nav.on{background:rgba(255,255,255,.16);color:#fff}
@@ -36,10 +36,10 @@ main{padding:34px 40px 40px;min-width:0}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.05}
 .note{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:6px;letter-spacing:0}
-.note b{display:inline-block;background:var(--blush);color:#b33b4f;border-radius:999px;padding:2px 9px;font-size:11.5px;margin-right:6px}
+.note b{display:inline-block;background:var(--blush);color:#6b5200;border-radius:999px;padding:2px 9px;font-size:11.5px;margin-right:6px}
 .titles{margin-right:auto}
 .pill{display:flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;box-shadow:0 2px 0 rgba(0,0,0,.02)}
-.pill .dot{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.pill .dot{width:26px;height:26px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#17171d;flex:none}
 .pill .dot svg{width:14px;height:14px}
 .pill select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%238e8a85'/%3E%3C/svg%3E") no-repeat right center;padding-right:18px;font-size:14px;font-weight:700;cursor:pointer;outline:none}
 .pill label{position:absolute;left:-9999px}
@@ -50,7 +50,7 @@ h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.0
 .icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative}
 .icon-btn:hover{background:#fff}
 .icon-btn svg{width:22px;height:22px}
-.badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--shell)}
+.badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#17171d;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--shell)}
 
 /* grid */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;grid-template-areas:"hero donut side" "list list side";gap:24px;align-items:start}
@@ -59,20 +59,20 @@ h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.0
 .card h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
 .more{position:absolute;top:22px;right:24px;width:34px;height:28px;border:0;background:none;cursor:help;display:grid;place-items:center;border-radius:10px;color:inherit}
 .more:hover{background:rgba(0,0,0,.05)}
-.hero .more:hover{background:rgba(255,255,255,.15)}
+.hero .more:hover{background:rgba(0,0,0,.08)}
 .more svg{width:20px;height:6px}
 
 /* hero */
-.hero{background:var(--grad);color:#fff;min-height:316px;box-shadow:0 26px 40px -22px rgba(236,90,140,.75)}
+.hero{background:var(--grad);color:#17171d;min-height:316px;box-shadow:0 26px 40px -22px rgba(230,170,0,.7)}
 .hero h2{font-weight:600;font-size:17px;opacity:.95}
 .big{font-size:56px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin:16px 0 4px}
 .big small{font-size:15px;font-weight:600;letter-spacing:0;opacity:.9;margin-left:8px}
 #spark{height:84px;margin:6px -6px 10px}
 #spark svg{display:block;width:100%;height:100%;overflow:visible}
 .split{display:grid;grid-template-columns:repeat(3,1fr)}
-.split div{padding:0 12px;border-left:1.5px dashed rgba(255,255,255,.6)}
+.split div{padding:0 12px;border-left:1.5px dashed rgba(23,23,29,.4)}
 .split div:first-child{border-left:0;padding-left:0}
-.split span{display:block;font-size:13px;opacity:.9;font-weight:500}
+.split span{display:block;font-size:13px;opacity:.8;font-weight:600}
 .split b{display:block;font-size:24px;font-weight:700;margin-top:6px}
 .split b small{font-size:12px;opacity:.8;font-weight:600}
 
@@ -119,10 +119,10 @@ h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.0
 .tabs{display:flex;gap:30px;margin:0 4px 16px}
 .tab{border:0;background:none;padding:6px 2px 10px;font-size:16px;font-weight:700;color:#a8a39d;cursor:pointer;border-bottom:3px solid transparent}
 .tab.on{color:var(--ink);border-color:var(--ink)}
-.tab .n{display:inline-block;margin-left:6px;font-size:11px;background:var(--blush);color:#b33b4f;padding:1px 7px;border-radius:999px;vertical-align:2px}
+.tab .n{display:inline-block;margin-left:6px;font-size:11px;background:var(--blush);color:#6b5200;padding:1px 7px;border-radius:999px;vertical-align:2px}
 .row{display:grid;grid-template-columns:46px minmax(0,1.6fr) minmax(0,1fr) 92px 78px 40px;align-items:center;gap:14px;padding:12px 16px;border-radius:20px;transition:background .2s}
 .row:hover,.row.on{background:#fff}
-.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:15px}
 .row .nm b{display:block;font-size:15.5px;font-weight:700}
 .row .nm small{color:var(--mute);font-size:12.5px;font-weight:500}
 .st{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700}
@@ -136,7 +136,7 @@ h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.0
 .dots:hover{background:#efece8}
 .dots svg{width:20px;height:6px}
 .empty{padding:22px 16px;color:var(--mute);font-weight:600}
-.showall{margin:10px 0 0 16px;border:0;background:none;font-weight:700;font-size:13.5px;color:#b33b4f;cursor:pointer;padding:6px 0}
+.showall{margin:10px 0 0 16px;border:0;background:none;font-weight:700;font-size:13.5px;color:#8a6a00;cursor:pointer;padding:6px 0}
 .why{display:block;color:var(--mute);font-size:12px;font-weight:500}
 
 #tip{position:fixed;pointer-events:none;background:var(--dark);color:#fff;padding:8px 11px;border-radius:10px;font-size:12.5px;line-height:1.45;opacity:0;transition:opacity .12s;z-index:50;max-width:240px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
@@ -192,7 +192,7 @@ textarea{width:100%;min-height:240px;font:inherit;font-size:14px;border:1.5px so
 <body>
 <div class="app">
   <nav class="side" aria-label="Sections">
-    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="#fff"><rect x="2" y="12" width="4.5" height="8" rx="2.2"/><rect x="8.75" y="7" width="4.5" height="13" rx="2.2"/><rect x="15.5" y="2" width="4.5" height="18" rx="2.2"/></svg></div>
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="#17171d"><rect x="2" y="12" width="4.5" height="8" rx="2.2"/><rect x="8.75" y="7" width="4.5" height="13" rx="2.2"/><rect x="15.5" y="2" width="4.5" height="18" rx="2.2"/></svg></div>
     <button class="nav" data-go="top" data-tip="Overview" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 13l4-4"/><path d="M3.5 17a9 9 0 1117 0"/></svg></button>
     <button class="nav" data-go="list" data-tip="Projects" aria-label="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="3.5"/><circle cx="12" cy="12" r="9.5"/><path d="M6 19c1.5-2.5 3.6-3.5 6-3.5s4.5 1 6 3.5"/></svg></button>
     <button class="nav on" data-go="donut" data-tip="Certificates" aria-label="Certificates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1111 3"/><path d="M14 3.3A7.5 7.5 0 0120.7 10H14z"/></svg></button>
@@ -209,8 +209,8 @@ textarea{width:100%;min-height:240px;font:inherit;font-size:14px;border:1.5px so
         <h1>Track Student Progress</h1>
         <span class="note"><b>Concept</b>Sample data from biweekly progress reports</span>
       </div>
-      <div class="pill"><span class="dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="#fff"><rect x="1" y="1" width="6" height="6" rx="2"/><rect x="9" y="1" width="6" height="6" rx="2"/><rect x="1" y="9" width="6" height="6" rx="2"/><rect x="9" y="9" width="6" height="6" rx="2"/></svg></span><label for="fTeam">Project</label><select id="fTeam"></select></div>
-      <div class="pill"><span class="dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1.5v3M11 1.5v3"/></svg></span><label for="fPeriod">Report</label><select id="fPeriod"></select></div>
+      <div class="pill"><span class="dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="#17171d"><rect x="1" y="1" width="6" height="6" rx="2"/><rect x="9" y="1" width="6" height="6" rx="2"/><rect x="1" y="9" width="6" height="6" rx="2"/><rect x="9" y="9" width="6" height="6" rx="2"/></svg></span><label for="fTeam">Project</label><select id="fTeam"></select></div>
+      <div class="pill"><span class="dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#17171d" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 1.5v3M11 1.5v3"/></svg></span><label for="fPeriod">Report</label><select id="fPeriod"></select></div>
       <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></label>
       <button class="icon-btn" id="full" aria-label="Full screen" data-tip="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V5a1 1 0 011-1h4M15 4h4a1 1 0 011 1v4M20 15v4a1 1 0 01-1 1h-4M9 20H5a1 1 0 01-1-1v-4"/></svg></button>
       <button class="icon-btn" id="bell" aria-label="Projects that need a check-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="badge" id="bellN">0</span></button>
@@ -348,8 +348,8 @@ function status(t,p){
 }
 
 // ---------- look ----------
-const SC=['#1d9450','#e9a91c','#e8504a'], SL=['On track','Watch','Check in'];
-const AV=['linear-gradient(135deg,#f78a5a,#ec5aa6)','linear-gradient(135deg,#fbc64c,#f78a5a)','linear-gradient(135deg,#2b2b38,#17171d)','linear-gradient(135deg,#f2687f,#b9479a)'];
+const SC=['#1d9450','#e0791a','#e0413a'], SL=['On track','Watch','Check in'];
+const AV=[['linear-gradient(135deg,#ffda52,#eeac00)','#17171d'],['linear-gradient(135deg,#2b2b38,#17171d)','#ffc904'],['#fcefc0','#6b5200'],['linear-gradient(135deg,#3a3a46,#24242e)','#fff']];
 const DOTS='<svg viewBox="0 0 20 6" fill="currentColor"><circle cx="3" cy="3" r="2.4"/><circle cx="10" cy="3" r="2.4"/><circle cx="17" cy="3" r="2.4"/></svg>';
 const TREND='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l4-4 3 3 5-5"/></svg>';
 const UI={tab:'all',q:'',all:false,dim:0};
@@ -395,9 +395,9 @@ function hero(){
   const pts=rates.map((v,i)=>[x(i),y(v)]);
   let d=`M${pts[0]}`; for(let i=0;i<pts.length-1;i++){const m=(pts[i+1][0]-pts[i][0])/2;d+=` C${pts[i][0]+m},${pts[i][1]} ${pts[i+1][0]-m},${pts[i+1][1]} ${pts[i+1][0]},${pts[i+1][1]}`}
   const area=P>1?`<path d="${d} L${pts[P-1][0]},${H} L${pts[0][0]},${H} Z" fill="url(#sg)"/>`:'';
-  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reports turned in for each report"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${area}
-    ${P>1?`<path d="${d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`:''}
-    ${pts.map(([a,b],i)=>`<g data-tip="<b>Report ${i+1} · ${PERIODS[i]}</b><br>${Math.round(rates[i]*100)}% turned in"><circle cx="${a}" cy="${b}" r="12" fill="transparent"/><circle cx="${a}" cy="${b}" r="${i===P-1?5.5:3.2}" fill="${i===P-1?'#fff':'rgba(255,255,255,.85)'}" ${i===P-1?'stroke="rgba(255,255,255,.45)" stroke-width="7"':''}/></g>`).join('')}</svg>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reports turned in for each report"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17171d" stop-opacity=".16"/><stop offset="1" stop-color="#17171d" stop-opacity="0"/></linearGradient></defs>${area}
+    ${P>1?`<path d="${d}" fill="none" stroke="#17171d" stroke-width="2.6" stroke-linecap="round"/>`:''}
+    ${pts.map(([a,b],i)=>`<g data-tip="<b>Report ${i+1} · ${PERIODS[i]}</b><br>${Math.round(rates[i]*100)}% turned in"><circle cx="${a}" cy="${b}" r="12" fill="transparent"/><circle cx="${a}" cy="${b}" r="${i===P-1?5.5:3.2}" fill="${i===P-1?'#17171d':'#fff'}" ${i===P-1?'stroke="rgba(23,23,29,.2)" stroke-width="7"':'stroke="#17171d" stroke-width="1.8"'}/></g>`).join('')}</svg>`;
   bindTips(box);
   $('#split').innerHTML=[0,1,3].map(i=>`<div><span>${DIMS[i].name}</span><b>${now[DIMS[i].k].toFixed(1)}<small> /5</small></b></div>`).join('');
 }
@@ -407,7 +407,7 @@ function donut(){
   const c=[0,0,0];
   sel().forEach(t=>t.members.forEach(m=>{const miss=m.slice(0,S.p+1).filter(x=>!x.sub).length;c[miss===0?0:miss===1?1:2]++}));
   const tot=c[0]+c[1]+c[2], pct=c.map(v=>Math.round(v/tot*100));
-  const lab=['On track','Missed 1 report','Missed 2+'], col=['url(#rg)','#fbc64c','#1b1b24'], dotc=['#f2687f','#fbc64c','#1b1b24'];
+  const lab=['On track','Missed 1 report','Missed 2+'], col=['url(#rg)','#cbc5bc','#1b1b24'], dotc=['#ffc904','#cbc5bc','#1b1b24'];
   $('#dBig').innerHTML=`${pct[0]}%<small>on track for a certificate</small>`;
   $('#dLeg').innerHTML=[1,2].map(i=>`<div><span><i style="background:${dotc[i]}"></i>${lab[i]}</span><b>${pct[i]}%</b></div>`).join('')+`<div><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #d6d2cc"></i>Students</span><b>${tot}</b></div>`;
   const R=78, C=2*Math.PI*R, gap=c.filter(v=>v).length>1?14:0;
@@ -417,9 +417,9 @@ function donut(){
     g+=`<circle data-tip="<b>${lab[i]}</b><br>${v} students (${pct[i]}%)" cx="100" cy="100" r="${R}" fill="none" stroke="${col[i]}" stroke-width="${i===0?18:16}" stroke-linecap="round" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off-gap/2}" transform="rotate(-90 100 100)"/>`;
     off+=v/tot*C;
   });
-  $('#ring').innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Students by certificate status"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f78a5a"/><stop offset=".55" stop-color="#f2687f"/><stop offset="1" stop-color="#ec5aa6"/></linearGradient></defs>
+  $('#ring').innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Students by certificate status"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffda52"/><stop offset=".55" stop-color="#ffc904"/><stop offset="1" stop-color="#eeac00"/></linearGradient></defs>
     <circle cx="100" cy="100" r="${R}" fill="none" stroke="#efece8" stroke-width="16"/>${g}
-    <circle cx="100" cy="100" r="54" fill="#fff"/><circle cx="100" cy="100" r="54" fill="none" stroke="#f4e4e1" stroke-width="2"/>
+    <circle cx="100" cy="100" r="54" fill="#fff"/><circle cx="100" cy="100" r="54" fill="none" stroke="#f6ebc8" stroke-width="2"/>
     <text x="100" y="98" text-anchor="middle" font-size="30" font-weight="800" fill="#17171d">${c[0]}</text>
     <text x="100" y="118" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8e8a85">of ${tot} on track</text></svg>`;
   bindTips($('#ring'));
@@ -433,7 +433,7 @@ function vbars(){
   const d=DIMS[UI.dim], box=$('#vbars'), W=wOf(box), H=210, n=PERIODS.length, top=26, bot=26;
   const vals=PERIODS.map((_,p)=>p<=S.p?allAt(p)[d.k]:null);
   const slot=W/n, bw=Math.min(18,slot*.42), y=v=>top+(1-v/5)*(H-top-bot);
-  let g=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec5aa6"/><stop offset="1" stop-color="#f78a5a"/></linearGradient></defs>`;
+  let g=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffda52"/><stop offset="1" stop-color="#eeac00"/></linearGradient></defs>`;
   vals.forEach((v,i)=>{
     const cx=slot*i+slot/2, cur=i===S.p, x0=cx-bw/2;
     g+=`<text x="${cx}" y="${H-4}" text-anchor="middle" font-size="11.5" font-weight="${cur?800:600}" fill="${cur?'#17171d':'#a8a39d'}">R${i+1}</text>`;
@@ -441,7 +441,7 @@ function vbars(){
     g+=`<g data-tip="<b>Report ${i+1} · ${PERIODS[i]}</b><br>${d.name}: ${v.toFixed(2)} / 5"><rect x="${cx-slot/2}" y="0" width="${slot}" height="${H}" fill="transparent"/>
       <rect x="${x0}" y="${top}" width="${bw}" height="${H-top-bot}" rx="${bw/2}" fill="#f1eeea"/>
       <rect x="${x0}" y="${y(v)}" width="${bw}" height="${H-bot-y(v)}" rx="${bw/2}" fill="${cur?'url(#bg)':'#d6d2cc'}"/>
-      ${cur?`<circle cx="${cx}" cy="${y(v)+bw/2}" r="${bw/2-3}" fill="#fff"/><path transform="translate(${cx-5} ${y(v)+bw/2-5}) scale(.42)" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#f2687f"/>
+      ${cur?`<circle cx="${cx}" cy="${y(v)+bw/2}" r="${bw/2-3}" fill="#fff"/><path transform="translate(${cx-5} ${y(v)+bw/2-5}) scale(.42)" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z" fill="#17171d"/>
       <text x="${cx}" y="${y(v)-8}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#17171d">${v.toFixed(1)}</text>`:''}</g>`;
   });
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.name} rating for each report">${g}</svg>`;
@@ -475,7 +475,7 @@ function list(){
   const lim=UI.all?rows.length:6;
   $('#rows').innerHTML=rows.length?rows.slice(0,lim).map(({t,s,m,chg})=>`
     <div class="row${S.team===t.id?' on':''}">
-      <span class="av" style="background:${AV[t.id%AV.length]}">${t.id+1}</span>
+      <span class="av" style="background:${AV[t.id%AV.length][0]};color:${AV[t.id%AV.length][1]}">${t.id+1}</span>
       <span class="nm"><b>${t.name}</b><small>${t.n} students${UI.tab==='chk'?` · ${s.why}`:''}</small></span>
       <span class="st stc"><i style="background:${SC[s.lvl]}"></i>${SL[s.lvl]}</span>
       <span class="mo moc" data-tip="Average momentum, out of 5"><span>${TREND}</span>${m!=null?m.toFixed(1):'–'}</span>
